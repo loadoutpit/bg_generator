@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gradient Generator</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            color: white;
+            transition: background 0.5s ease;
+        }
+        .container {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(5px);
+        }
+        h1 { margin-top: 0; }
+        .color-inputs {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        input[type="color"] {
+            border: none;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            background: none;
+        }
+        button {
+            background: #fff;
+            color: #333;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.1s;
+        }
+        button:active { transform: scale(0.95); }
+        .css-output {
+            margin-top: 20px;
+            font-family: monospace;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px;
+            border-radius: 5px;
+            user-select: all; /* Позволяет выделить весь текст кликом */
+        }
+    </style>
+</head>
+<body id="body">
+
+    <div class="container">
+        <h1>Background Generator</h1>
+        
+        <div class="color-inputs">
+            <input type="color" id="color1" value="#ff0000">
+            <input type="color" id="color2" value="#ffff00">
+        </div>
+
+        <button onclick="setRandomGradient()">Randomize 🎲</button>
+
+        <h3>Current CSS:</h3>
+        <div class="css-output" id="output">
+            background: linear-gradient(to right, red, yellow);
+        </div>
+    </div>
+
+    <script>
+        const cssOutput = document.getElementById("output");
+        const color1 = document.getElementById("color1");
+        const color2 = document.getElementById("color2");
+        const body = document.getElementById("body");
+
+        function setGradient() {
+            const gradient = `linear-gradient(to right, ${color1.value}, ${color2.value})`;
+            body.style.background = gradient;
+            cssOutput.textContent = `background: ${gradient};`;
+        }
+
+        function getRandomColor() {
+            const letters = '0123456789ABCDEF';
+            let color = '#';
+            for (let i = 0; i < 6; i++) {
+                color += letters[Math.floor(Math.random() * 16)];
+            }
+            return color;
+        }
+
+        function setRandomGradient() {
+            color1.value = getRandomColor();
+            color2.value = getRandomColor();
+            setGradient();
+        }
+
+        // Event Listeners
+        color1.addEventListener("input", setGradient);
+        color2.addEventListener("input", setGradient);
+
+        // Init
+        setGradient();
+    </script>
+</body>
+</html>
